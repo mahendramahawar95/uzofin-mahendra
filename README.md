@@ -16,7 +16,9 @@ From the generated repository (or this example's directory), install dependencie
 
 ```sh
 pnpm install
-pnpm dev
+pnpm run dev
+pnpm  dev
+
 ```
 
 Open `docs` at [http://localhost:3000](http://localhost:3000) and `web` at [http://localhost:3001](http://localhost:3001).

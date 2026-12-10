@@ -10,11 +10,11 @@ export function FeatureCard({ feature, index = 0 }: FeatureCardProps) {
   return (
     <div
       style={{ animationDelay: `${index * 150}ms` }}
-      className="animate-card-entry"
+      className="animate-card-entry h-full"
     >
-      <ViewportAnimation animation="animate-card-entry">
+      <ViewportAnimation animation="animate-card-entry h-full">
         <article
-          className={`${feature.margin} animate-icon-float group  relative overflow-hidden rounded-xl
+          className={`${feature.margin} animate-icon-float h-full group  relative overflow-hidden rounded-xl
         border border-white/10 bg-background-opacity
         p-md backdrop-blur-[3px]
 

@@ -13,7 +13,7 @@ export const features: Feature[] = [
       "Smart, automated digital banking for businesses. Instant onboarding, intelligent insights, and real-time account operations.",
     value: "3,969",
     label: "Transactions per second",
-    margin: "",
+    margin: "mt-0 sm:mt-2xl",
   },
   {
     title: "Payments",
@@ -29,7 +29,7 @@ export const features: Feature[] = [
       "Bulk, automated payouts bui lt for high-volume businesses. Reliable, trackable, and lightning-fast disbursements.",
     value: "163,077,581,394",
     label: "Total transactions",
-    margin: "",
+    margin: "mt-0 sm:mt-2xl",
   },
   {
     title: "Merchant Onboarding",
@@ -37,5 +37,6 @@ export const features: Feature[] = [
       "Frictionless onboarding for merchants at any scale. Automated KYC, verification, and risk assessments—done in minutes.",
     value: "100%",
     label: "On-time merchant onboard",
+    margin: "",
   },
 ];
