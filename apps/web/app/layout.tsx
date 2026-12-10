@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { GeistSans } from "geist/font/sans";
 import Header from "./components/header";
 import Footer from "./components/footer/footer";
+import { PageLoader } from "./components/page-loader/PageLoader";
 
 export const metadata: Metadata = {
   title: "Create Turborepo",
@@ -18,6 +19,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={GeistSans.className}>
+        <PageLoader />
         <Header />
         {children}
         <Footer />

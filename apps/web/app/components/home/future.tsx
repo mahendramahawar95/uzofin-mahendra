@@ -26,7 +26,7 @@ export default function FutureSection() {
             />
             <ViewportAnimation
               animation="animate-image-zoom"
-              className="absolute -left-18.25! -z-10 inset-0  top-0 h-full w-full"
+              className="absolute -left-0 sm:-left-18.25! -z-10 inset-0  top-0 h-full w-full"
             >
               <Image
                 src="/future.svg"

@@ -6,6 +6,7 @@ import { LinkedInIcon } from "../icons/LinkedInIcon";
 import { InstagramIcon } from "../icons/InstagramIcon";
 import { TwitterIcon } from "../icons/TwitterIcon";
 import { FacebookIcon } from "../icons/FacebookIcon";
+import ViewportAnimation from "../hooks/viewport-animation";
 
 // Types
 interface FooterLink {
@@ -89,38 +90,36 @@ export default function Footer() {
 
                     <ul className="space-y-2.5 ">
                       {col.links.map((link, index) => (
-                        <li
-                          key={link.label}
-                          style={{ animationDelay: `${index * 120}ms` }}
-                          className={cn(
-                            "animate-footer-item",
-                            link.icon && "mb-sm flex items-center gap-2",
-                          )}
-                        >
-                          <a
-                            href={link.href}
-                            aria-label={link.icon ? link.label : undefined}
-                            target={
-                              link.href.startsWith("http")
-                                ? "_blank"
-                                : undefined
-                            }
-                            rel={
-                              link.href.startsWith("http")
-                                ? "noopener noreferrer"
-                                : undefined
-                            }
-                            className={cn(
-                              "transition-colors hover:text-foreground",
-                              link.icon
-                                ? "flex h-9 w-9 items-center justify-center rounded-full border border-border text-muted-foreground hover:border-foreground"
-                                : "text-16 text-paragraph",
-                            )}
+                        <li key={link.label}>
+                          <ViewportAnimation
+                            className={`[animation-delay:${index * 200}ms] w-full flex items-center gap-2`}
+                            animation="animate-footer-item"
                           >
-                            {link.icon || link.label}
-                          </a>
+                            <a
+                              href={link.href}
+                              aria-label={link.icon ? link.label : undefined}
+                              target={
+                                link.href.startsWith("http")
+                                  ? "_blank"
+                                  : undefined
+                              }
+                              rel={
+                                link.href.startsWith("http")
+                                  ? "noopener noreferrer"
+                                  : undefined
+                              }
+                              className={cn(
+                                "transition-colors hover:text-foreground",
+                                link.icon
+                                  ? "flex h-9 w-9 items-center justify-center rounded-full border border-border text-muted-foreground hover:border-foreground"
+                                  : "text-16 text-paragraph",
+                              )}
+                            >
+                              {link.icon || link.label}
+                            </a>
 
-                          {link.icon && <p> /uzofin</p>}
+                            {link.icon && <p> /uzofin</p>}
+                          </ViewportAnimation>
                         </li>
                       ))}
                     </ul>

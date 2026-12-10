@@ -1,12 +1,12 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { ReactNode, useEffect, useRef, useState } from "react";
 
 interface AnimatedCountProps {
   value: number;
   duration?: number;
   decimals?: number;
-  suffix?: string;
+  suffix?: ReactNode;
   prefix?: string;
   className?: string;
 }

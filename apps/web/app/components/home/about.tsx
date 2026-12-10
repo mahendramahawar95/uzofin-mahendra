@@ -37,7 +37,7 @@ export default function About() {
               </div>
             </div>
           </div>
-          <div className="content-section relative z-10 flex flex-col gap-lg pl-0 sm:pl-5xl">
+          <div className="content-section relative z-10 flex text-center sm:text-left flex-col gap-lg pl-0 sm:pl-5xl">
             <div className="content-inner">
               <AnimatedCount
                 value={11.5}
@@ -64,7 +64,11 @@ export default function About() {
               <AnimatedCount
                 value={70}
                 decimals={1}
-                suffix="%Faster"
+                suffix={
+                  <>
+                    % <span className="text-h3">Faster</span>
+                  </>
+                }
                 className="text-display font-regular text-brand-gradient-text-3"
               />
               <p className="text-16 text-paragraph">

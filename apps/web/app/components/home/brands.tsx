@@ -10,9 +10,9 @@ const logos = [
       <Image
         src="/brand-1.svg"
         alt="Partner 1"
-        width={114}
-        height={38}
-        className=" object-contain"
+        width={150}
+        height={50}
+        className="h-10 w-auto"
       />
     ),
   },
@@ -22,9 +22,9 @@ const logos = [
       <Image
         src="/brand-2.svg"
         alt="Partner 2"
-        width={114}
-        height={38}
-        className=" object-contain"
+        width={150}
+        height={50}
+        className="h-10 w-auto"
       />
     ),
     href: "https://example.com",
@@ -35,9 +35,9 @@ const logos = [
       <Image
         src="/brand-3.svg"
         alt="Partner 3"
-        width={114}
-        height={38}
-        className=" object-contain"
+        width={150}
+        height={50}
+        className="h-10 w-auto"
       />
     ),
     href: "https://example.com",
@@ -48,9 +48,9 @@ const logos = [
       <Image
         src="/brand-4.svg"
         alt="Partner 4"
-        width={114}
-        height={38}
-        className=" object-contain"
+        width={150}
+        height={50}
+        className="h-10 w-auto"
       />
     ),
     href: "https://example.com",
@@ -61,9 +61,9 @@ const logos = [
       <Image
         src="/brand-5.svg"
         alt="Partner 5"
-        width={114}
-        height={38}
-        className=" object-contain"
+        width={150}
+        height={50}
+        className="h-10 w-auto"
       />
     ),
     href: "https://example.com",
@@ -74,9 +74,9 @@ const logos = [
       <Image
         src="/brand-6.svg"
         alt="Partner 6"
-        width={114}
-        height={38}
-        className=" object-contain"
+        width={150}
+        height={50}
+        className="h-10 w-auto"
       />
     ),
     href: "https://example.com",
@@ -87,9 +87,9 @@ const logos = [
       <Image
         src="/brand-7.svg"
         alt="Partner 7"
-        width={114}
-        height={38}
-        className=" object-contain"
+        width={150}
+        height={50}
+        className="h-10 w-auto"
       />
     ),
     href: "https://example.com",

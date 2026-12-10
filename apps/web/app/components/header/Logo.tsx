@@ -11,11 +11,11 @@ export default function Logo() {
         <Image
           src="/logo.svg"
           alt="Logo"
-          width={40}
-          height={40}
+          width={30}
+          height={30}
           className="h-full w-full"
         />
-        <span className="text-xs text-[#A4A6AF] font-normal">
+        <span className="text-14 text-[#A4A6AF] font-normal">
           Connect. Control. Comply
         </span>
       </div>

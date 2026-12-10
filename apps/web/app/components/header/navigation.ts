@@ -13,7 +13,7 @@ export type NavItem = {
 export const navigation: NavItem[] = [
   {
     label: "AI Banking",
-    href: "/about",
+    href: "/banking",
     children: [
       {
         label: "Full-Stack Development",
@@ -35,7 +35,7 @@ export const navigation: NavItem[] = [
   },
   {
     label: "Payments",
-    href: "/vision",
+    href: "/payments",
     children: [
       { label: "E-commerce Platforms", href: "/solutions/e-commerce" },
       { label: "Healthcare Software", href: "/solutions/healthcare" },
@@ -50,7 +50,7 @@ export const navigation: NavItem[] = [
   },
   {
     label: "Payouts",
-    href: "/development",
+    href: "/payouts",
     children: [
       { label: "Case Studies", href: "/work/case-studies" },
       { label: "Portfolio", href: "/work/portfolio" },
@@ -60,7 +60,7 @@ export const navigation: NavItem[] = [
   },
   {
     label: "Support",
-    href: "/my-work",
+    href: "/support",
     children: [
       { label: "React & Next.js", href: "/technologies/react-nextjs" },
       { label: "Node.js & NestJS", href: "/technologies/nodejs-nestjs" },

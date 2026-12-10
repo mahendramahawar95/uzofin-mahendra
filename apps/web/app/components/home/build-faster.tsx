@@ -40,7 +40,7 @@ export default function BuildFaster() {
             className="[animation-delay:400ms]"
             animation="animate-banner-entry"
           >
-            <AnimatedButton className=" mb-3" variant="primary">
+            <AnimatedButton className=" mb-4" variant="primary">
               start building
             </AnimatedButton>
           </ViewportAnimation>

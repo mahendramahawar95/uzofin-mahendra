@@ -1,10 +1,9 @@
 "use client";
 import { Carousel, CarouselContent, CarouselItem, useCarousel } from "@repo/ui";
 import Image from "next/image";
-
 import { Section } from "../shared/section/section";
-import TiltCard from "../../../components/animations/TiltCard";
 import { SectionHeading } from "../shared/section-heading/section-heading";
+import { useIsMobile } from "../hooks/useWindowSize";
 
 type Testimonial = {
   description: string;
@@ -55,8 +54,12 @@ function fillSlides<T>(items: T[], min = MIN_SLIDES): T[] {
   const repeats = Math.ceil(min / items.length);
   return Array.from({ length: repeats }, () => items).flat();
 }
+interface CoverflowStyleProps {
+  offset: number;
+  isMobile: boolean;
+}
 
-function getCoverflowStyle(offset: number): React.CSSProperties {
+const getCoverflowStyle = ({ offset, isMobile }: CoverflowStyleProps) => {
   const abs = Math.abs(offset);
 
   if (abs === 0) {
@@ -69,7 +72,7 @@ function getCoverflowStyle(offset: number): React.CSSProperties {
 
   if (abs === 1) {
     return {
-      transform: `translate3d(0px, -100px, 0px)`,
+      transform: `translate3d(0px, ${isMobile ? "-30px" : "-100px"}, 0px)`,
       zIndex: 20,
       opacity: 0.9,
     };
@@ -87,7 +90,7 @@ function getCoverflowStyle(offset: number): React.CSSProperties {
     transform: `translate3d(0px, 0px, 0px)`,
     opacity: 0,
   };
-}
+};
 
 function CoverflowSlide({
   index,
@@ -99,6 +102,7 @@ function CoverflowSlide({
   children: React.ReactNode;
 }) {
   const { selectedIndex } = useCarousel();
+  const isMobile = useIsMobile();
 
   let offset = index - selectedIndex;
   if (offset > total / 2) offset -= total;
@@ -107,7 +111,7 @@ function CoverflowSlide({
   return (
     <div
       className="h-full transition-all duration-500 ease-out will-change-transform"
-      style={getCoverflowStyle(offset)}
+      style={getCoverflowStyle({ offset, isMobile })}
     >
       {children}
     </div>
@@ -135,7 +139,7 @@ export default function Testimomials({
         priority
         className="absolute object-cover z-0 inset-0 left-0 top-0 h-full w-full"
       />
-      <div className="heading-content text-center mb-3xl">
+      <div className="container heading-content text-center mb-3xl">
         <SectionHeading
           headingClass="[animation-delay:200ms]"
           className="heading-content text-center mb-0 flex-col-reverse"
@@ -153,25 +157,25 @@ export default function Testimomials({
 
       <Carousel
         opts={{ align: "center", loop: slides.length > 1 }}
-        className="w-full mx-auto "
+        className="w-full mx-auto"
       >
         <CarouselContent className="py-2xl">
           {slides.map((t, index) => (
             <CarouselItem
               key={`${t.id}-${index}`}
-              className="basis-[70.380%]  sm:basis-[50.380%] lg:basis-[26.380%] ps-6 "
+              className="basis-[70.380%]  pt-0 sm:pt-xl  sm:basis-[50.380%] lg:basis-[26.380%] ps-6 "
             >
               <CoverflowSlide index={index} total={slides.length}>
-                <TiltCard
-                  className={`tilt-card p-0 w-full rounded-3xl group animate-card-float relative overflow-hidden
-        border border-white/10 bg-background/20
-        backdrop-blur-[3px]
+                <div
+                  className={`p-0 w-full  rounded-xl group animate-card-float relative overflow-hidden
+                    border border-white/10 bg-background/20
+                    backdrop-blur-[3px]
 
-        transition-all duration-500 ease-out
-        hover:-translate-y-2 hover:border-primary/50
-        hover:shadow-[0_12px_40px_rgba(171,94,255,0.16)]`}
+                    transition-all duration-500 ease-out
+                    hover:-translate-y-2 hover:border-primary/50
+                    hover:shadow-[0_12px_40px_rgba(171,94,255,0.16)]`}
                 >
-                  <div className="text-center  rounded-xl p-md bg-background-overlay/40 ">
+                  <div className="text-center  rounded-xl p-md ">
                     <h5 className="text-body mb-2 mt-0 font-regular text-white [-webkit-text-stroke:1px_#440178]">
                       {t.name}
                     </h5>
@@ -179,7 +183,7 @@ export default function Testimomials({
                       {t.description}
                     </p>
                   </div>
-                </TiltCard>
+                </div>
               </CoverflowSlide>
             </CarouselItem>
           ))}
