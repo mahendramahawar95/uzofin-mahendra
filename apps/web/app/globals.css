@@ -1,0 +1,590 @@
+@import "tailwindcss";
+@import "@repo/tailwind-config";
+@source "../../../packages/ui/src/**/*.{ts,tsx}";
+
+@theme {
+  /* ================================
+     BRAND COLORS
+  ================================= */
+
+  --color-primary: #ab5eff;
+  --color-secondary: #00fff3;
+
+  /* ================================
+     TEXT COLORS
+  ================================= */
+
+  --color-foreground: #ffffff;
+  --color-paragraph: #c4c4c4;
+  --color-muted: #c4c4c4cc;
+
+  /* ================================
+     BACKGROUND COLORS
+  ================================= */
+
+  --color-background: #000000;
+  --color-background-opacity: #0303034d;
+  --color-background-primary: #030303;
+  --color-background-overlay: #03030380;
+
+  --color-surface: #111111;
+  --color-surface-secondary: #1a1a1a;
+  --color-surface-elevated: #222222;
+
+  /* ================================
+     BRAND PALETTE
+  ================================= */
+
+  --color-color-1: #8c01fa;
+  --color-color-2: #000000;
+  --color-color-3: #37ccf7;
+  --color-color-4: #19fb9b;
+  --color-color-5: #0047ff;
+  --color-color-6: #00bcd4;
+  --color-color-7: #00ffbd;
+  --color-color-8: #025b8c;
+  --color-color-9: #1fcff1;
+  --color-color-10: #714dff;
+  --color-color-11: #9c83ff;
+  --color-color-12: #e151ff;
+  --color-color-13: #006bf1;
+  --color-color-14: #fff759;
+  --color-color-16: #ba9cff;
+  --color-color-17: #300056;
+  --color-color-18: #03030380;
+  --color-color-19: #343434;
+  --color-color-20: #c4c4c4cc;
+  --color-color-21: #ffd512;
+
+  /* ================================
+     BORDER COLORS
+  ================================= */
+
+  --color-border: #343434;
+  --color-border-light: #ffffff1a;
+  --color-border-primary: #ab5eff66;
+  --color-border-secondary: #00fff366;
+
+  /* ================================
+     INTERACTION COLORS
+  ================================= */
+  --color-secondary-hover: var(--color-color-3);
+
+  /* ================================
+     STATUS COLORS
+  ================================= */
+
+  --color-success: #19fb9b;
+  --color-warning: #fff759;
+  --color-info: var(--color-color-3);
+  --color-error: #ff5757;
+
+  /* ================================
+     GRADIENTS
+  ================================= */
+
+ 
+  --gradient-border-top: linear-gradient(360deg, var(--color-color-3) 0%, #39105e 207.64%);
+
+  /* ================================
+     RADIUS
+  ================================= */
+
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-card: 20px;
+  --radius-xl: 24px;
+  --radius-2xl: 32px;
+  --radius-pill: 9999px;
+  --radius-button: 14px;
+  --radius-input: 16px;
+
+  /* ================================
+     DISPLAY & HEADING SIZES
+  ================================= */
+
+  --text-display: clamp(3.5rem, 6vw, 6.3125rem); /* 101px */
+  --text-h1: clamp(3rem, 5vw, 5rem); /* 80px */
+  --text-h2: clamp(2.75rem, 5vw, 6rem); /* 96px */
+  --text-h3: clamp(2rem, 4vw, 4rem); /* 64px */
+  --text-h4: clamp(1.75rem, 3vw, 2.5rem); /* 40px */
+  --text-h5: clamp(1.5rem, 2.5vw, 2.375rem); /* 38px */
+
+  /* ================================
+     BODY & PARAGRAPH SIZES
+  ================================= */
+
+  --text-body-lg: clamp(1.25rem, 2vw, 2.25rem); /* 36px */
+  --text-body: clamp(1.125rem, 1.8vw, 1.875rem); /* 30px */
+  --text-small: clamp(1rem, 1.2vw, 1.375rem); /* 22px */
+  --text-xs: clamp(0.875rem, 1vw, 1.0625rem); /* 17px */
+
+  /* ================================
+     ADDITIONAL TYPOGRAPHY SIZES
+  ================================= */
+
+  --text-14: clamp(0.8125rem, 0.875rem + 0.1vw, 0.875rem); /* 13px → 14px */
+  --text-28: clamp(1.25rem, 2vw, 1.75rem); /* 28px */
+  --text-20: clamp(1rem, 1.3vw, 1.25rem); /* 20px */
+  --text-16: clamp(0.875rem, 1vw, 1rem); /* 16px */
+  --text-26: clamp(1.5rem, 1.625rem + 0.2vw, 1.625rem); /* 24px → 26px */
+  --font-weight-regular: 400;
+
+  /* ================================
+     SPACING
+  ================================= */
+
+  --spacing-xs: 0.5rem;
+  --spacing-sm: clamp(0.75rem, 0.65rem + 0.4vw, 1rem);
+  --spacing-md: clamp(1rem, 0.85rem + 0.6vw, 1.5rem);
+  --spacing-lg: clamp(1.25rem, 1rem + 1vw, 2rem);
+  --spacing-xl: clamp(1.75rem, 1.3rem + 1.8vw, 3rem);
+  --spacing-2xl: clamp(2rem, 1.4rem + 2.4vw, 4rem);
+  --spacing-3xl: clamp(2.5rem, 1.4rem + 4.4vw, 6rem);
+  --spacing-4xl: clamp(3rem, 1.6rem + 5.4vw, 8rem);
+  --spacing-5xl: clamp(6rem, 1.6rem + 6.4vw, 10rem);
+
+  --spacing-card: 24px;
+  --spacing-icon: 24px;
+
+  /* ================================
+     LAYOUT
+  ================================= */
+
+  --container-default: 1440px;
+  --container-wide: 1600px;
+
+  --animate-marquee: marquee 30s linear infinite;
+  --animate-marquee-2: marquee 10s linear infinite;
+  --animate-marquee-3: marquee 5s linear infinite;
+
+  --animate-banner-entry: banner-entry 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+
+  --animate-header-entry: header-entry 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+
+  --animate-ring-spin: ring-spin 20s linear infinite;
+  --animate-ring-pulse: ring-pulse 3s ease-in-out infinite;
+
+  --animate-card-entry: card-entry 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-card-float: card-float 5s ease-in-out infinite;
+
+  --animate-icon-float: icon-float 4s ease-in-out infinite;
+
+  --animate-image-zoom: image-zoom 1.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+
+  --animate-footer-item: footer-item 0.6s ease-out both;
+
+  @keyframes image-zoom {
+    from {
+      opacity: 0;
+      transform: scale(0.7) translateY(40px);
+    }
+
+    to {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+  }
+
+  @keyframes footer-item {
+    from {
+      opacity: 0;
+      transform: translateY(15px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes image-zoom {
+    from {
+      transform: scale(0);
+      opacity: 0;
+    }
+    to {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+
+
+  @keyframes icon-float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-12px);
+    }
+  }
+
+  @keyframes card-entry {
+    from {
+      opacity: 0;
+      transform: translateY(35px) scale(0.96);
+      filter: blur(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      filter: blur(0);
+    }
+  }
+
+  @keyframes card-float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-6px);
+    }
+  }
+
+  @keyframes ring-spin {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes ring-pulse {
+    0%,
+    100% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.06);
+    }
+  }
+
+ 
+
+  @keyframes header-entry {
+    from {
+      opacity: 0;
+      transform: translateY(-24px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes banner-entry {
+    from {
+      opacity: 0;
+      transform: translateY(35px) scale(0.97);
+      filter: blur(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      filter: blur(0);
+    }
+  }
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  --animate-arrow-nudge: arrow-nudge 0.8s ease-in-out infinite;
+
+  @keyframes arrow-nudge {
+    0%,
+    100% {
+      transform: translateX(0);
+    }
+    50% {
+      transform: translateX(6px);
+    }
+  }
+}
+
+@utility animate-image-zoom {
+  opacity: 0;
+  animation: image-zoom 0.8s cubic-bezier(0.16, 1, 0.3, 1) 1s both;
+}
+@utility animate-on-scroll {
+  animation-name: image-zoom;
+  animation-duration: 1.2s;
+  animation-timing-function: ease-out;
+  animation-fill-mode: both;
+
+  animation-timeline: view();
+  animation-range: entry 0% entry 80%;
+}
+
+@utility dot-before {
+  &::before {
+    content: "";
+    display: inline-block;
+    width: 0.4rem;
+    height: 0.4rem;
+    margin-inline-end: 0.3rem;
+    border-radius: 9999px;
+    background-color: var(--color-color-9);
+    vertical-align: suoer;
+  }
+}
+
+/* ---- Button ripple ----
+   Usage: <button class="ripple-host">...<span class="ripple" style={{ left, top, width, height }} /></button> */
+@utility ripple-host {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.ripple {
+  position: absolute;
+  border-radius: 9999px;
+  transform: scale(0);
+  background: oklch(100% 0 0 / 0.35);
+  pointer-events: none;
+  animation: ripple-expand 600ms ease-out forwards;
+}
+
+@keyframes ripple-expand {
+  to {
+    transform: scale(3);
+    opacity: 0;
+  }
+}
+
+@utility border-gradient-top {
+  border-top: 1px solid transparent;
+  border-image: var(--gradient-border-top) 1;
+}
+
+@utility text-brand-gradient-text {
+  background: linear-gradient(90deg, var(--color-secondary) 0%, var(--color-primary) 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+@utility text-brand-gradient-text-1 {
+  background: linear-gradient(261.81deg, var(--color-color-4) -8.01%, var(--color-color-1) 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+@utility text-brand-gradient-text-2 {
+  background: linear-gradient(260.33deg, var(--color-color-5) -13.37%, var( --color-color-6) 109.53%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+@utility text-brand-gradient-text-3 {
+  background: linear-gradient(265.11deg, #00ffbd -5.84%, #025b8c 111.58%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+@utility text-brand-gradient-text-4 {
+  background: linear-gradient(90deg, #006bf1 0%, #00a9db 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+@utility text-brand-gradient-text-5 {
+  background: linear-gradient(
+    78.75deg,
+    #714dff 0%,
+    #9c83ff 59.62%,
+    #e151ff 77.97%
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+@utility text-brand-gradient-text-6 {
+  background: linear-gradient(
+    78.75deg,
+    #714dff 0%,
+    #9c83ff 31.28%,
+    #e151ff 77.97%,
+    #fff759 95.64%
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+@utility text-brand-gradient-text-7 {
+  background: linear-gradient(0deg, #37ccf7 0%, #39105e 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+@property --fill-from {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #8c01fa;
+}
+@property --fill-to {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #000000;
+}
+@property --border-from {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #440178;
+}
+@property --border-to {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #8c01fa;
+}
+
+@utility border-brand-gradient {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(98.88deg, var(--fill-from) -2.99%, var(--fill-to) 102.28%)
+      padding-box,
+    linear-gradient(90deg, var(--border-from) 0%, var(--border-to) 100%)
+      border-box;
+  transition:
+    --fill-from 500ms cubic-bezier(0.4, 0, 0.2, 1),
+    --fill-to 500ms cubic-bezier(0.4, 0, 0.2, 1),
+    --border-from 500ms cubic-bezier(0.65, 0, 0.35, 1),
+    --border-to 500ms cubic-bezier(0.65, 0, 0.35, 1);
+
+  &:hover {
+    --fill-from: #8c01fa;
+    --fill-to: #440178;
+    --border-from: rgb(68 1 120 / 0);
+    --border-to: rgb(140 1 250 / 0);
+  }
+}
+@property --bg-from {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #ba9cff;
+}
+@property --bg-to {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #300056;
+}
+
+@utility border-brand-gradient-2 {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(#030303, #030303) padding-box,
+    linear-gradient(90deg, var(--bg-from) 0%, var(--bg-to) 100%) border-box;
+  transition:
+    --bg-from 500ms cubic-bezier(0.4, 0, 0.2, 1),
+    --bg-to 500ms cubic-bezier(0.4, 0, 0.2, 1);
+
+  &:hover {
+    --bg-from: #300056;
+    --bg-to: #ba9cff;
+  }
+}
+
+@utility container {
+  margin-inline: auto;
+  padding-inline: 15px;
+}
+
+/* ================================
+   BASE STYLES
+================================= */
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: var(--navbar-height);
+  }
+
+  body {
+    margin: 0;
+    font-family: var(--font-body);
+    /* background-color: var(--color-background); */
+    color: var(--color-foreground);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    /* font-family: var(--font-heading); */
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.035em;
+    line-height: 1;
+    /* margin: 15px 0; */
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  img,
+  svg,
+  video {
+    display: block;
+    max-width: 100%;
+  }
+
+  ::selection {
+    color: var(--color-foreground);
+    background: oklch(0.85 0.09 285);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      scroll-behavior: auto !important;
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
